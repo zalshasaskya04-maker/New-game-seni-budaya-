@@ -269,7 +269,7 @@
       slug: 'desa-seni',
       name: 'Desa Seni',
       subtitle: 'Mengenal Seni Rupa Dua Dimensi',
-      bg: 'assets/scene_desa_seni.jpg',
+      bg: 'scene_desa_seni.jpg',
       mapPos: { x: 27, y: 76 },
       introDialog: 'Bantu Nara mengumpulkan 3 benda seni yang tersebar di Desa Seni: gambar rumah, lukisan, dan gambar bunga!',
       lessonTitle: '✨ Kekuatan Seni 1 Terbuka!',
@@ -290,7 +290,7 @@
       slug: 'hutan-garis',
       name: 'Hutan Garis',
       subtitle: 'Mengenal Garis',
-      bg: 'assets/scene_hutan_garis.jpg',
+      bg: 'scene_hutan_garis.jpg',
       mapPos: { x: 27, y: 35 },
       introDialog: 'Kita harus melewati jembatan ajaib! Ikuti petunjuk Nara dan pilih jalur pola garis yang tepat.',
       lessonTitle: '✨ Jembatan Ajaib Terlewati!',
@@ -311,7 +311,7 @@
       slug: 'lembah-bidang',
       name: 'Lembah Bidang',
       subtitle: 'Mengenal Bentuk Bidang',
-      bg: 'assets/scene_lembah_bidang.jpg',
+      bg: 'scene_lembah_bidang.jpg',
       mapPos: { x: 52, y: 44 },
       introDialog: 'Ayo bantu membangun rumah ajaib menggunakan potongan bentuk geometri sesuai permintaan Nara!',
       lessonTitle: '✨ Rumah Ajaib Selesai!',
@@ -332,7 +332,7 @@
       slug: 'taman-warna',
       name: 'Taman Warna',
       subtitle: 'Mengenal Warna Senada',
-      bg: 'assets/scene_taman_warna.jpg',
+      bg: 'scene_taman_warna.jpg',
       mapPos: { x: 72, y: 65 },
       introDialog: 'Taman kehilangan warna! Ketuk dua bunga yang memiliki warna senada (sejenis) agar taman kembali berwarna.',
       lessonTitle: '✨ Taman Kembali Bercahaya!',
@@ -353,7 +353,7 @@
       slug: 'kastil-karya',
       name: 'Kastil Karya',
       subtitle: 'Tantangan Evaluasi Akhir',
-      bg: 'assets/scene_kastil_karya.jpg',
+      bg: 'scene_kastil_karya.jpg',
       mapPos: { x: 76, y: 24 },
       introDialog: 'Kumpulkan 3 bahan ajaib untuk membuka gerbang Kastil Karya: pensil ajaib, kuas warna, dan kertas gambar!',
       lessonTitle: '⚔️ Gerbang Terbuka!',
@@ -414,7 +414,7 @@
   }
 
   function getAvatarSrc() {
-    return state.character === 'girl' ? 'assets/char_girl.jpg' : 'assets/char_boy.jpg';
+    return state.character === 'girl' ? 'char_girl.jpg' : 'assets/char_boy.jpg';
   }
 
   function isMissionUnlocked(id) {
@@ -580,7 +580,7 @@
       nameEl.textContent = 'Raja Warna';
       nameEl.classList.add('king');
     } else {
-      avatarWrap.innerHTML = `<img src="assets/char_nara.jpg" alt="Peri Nara" />`;
+      avatarWrap.innerHTML = `<img src="char_nara.jpg" alt="Peri Nara" />`;
       nameEl.textContent = 'Peri Nara';
       nameEl.classList.add('nara');
     }
