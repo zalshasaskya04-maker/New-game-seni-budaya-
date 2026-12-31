@@ -414,7 +414,7 @@
   }
 
   function getAvatarSrc() {
-    return state.character === 'girl' ? 'char_girl.jpg' : 'assets/char_boy.jpg';
+    return state.character === 'girl' ? 'char_girl.jpg' : 'char_boy.jpg';
   }
 
   function isMissionUnlocked(id) {
