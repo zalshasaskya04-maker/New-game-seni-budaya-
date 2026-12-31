@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Petualangan Dunia Seni Rupa: Misi Menyelamatkan Kerajaan Warna</title>
+  <meta name="description" content="Game Pembelajaran Seni Rupa Dua Dimensi interaktif bergaya Fantasy RPG untuk Kelas II MI / Fase A." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='52' font-size='50'%3E%F0%9F%91%91%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Particle / Confetti Canvas -->
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- Persistent RPG HUD (Visible on Map, Mission, Victory) -->
+  <header id="rpg-hud" class="rpg-hud hidden" aria-label="Panel Pemain">
+    <div class="hud-player" id="hud-profile-trigger" title="Lihat Profil Pemain">
+      <div class="hud-avatar-wrap">
+        <img id="hud-avatar" src="assets/char_boy.jpg" alt="Avatar Pemain" />
+      </div>
+      <div class="hud-identity">
+        <span class="hud-name" id="hud-name">Petualang</span>
+        <span class="hud-level" id="hud-level">Lv. 1 • Pemula Seni</span>
+      </div>
+    </div>
+
+    <div class="hud-progress-group">
+      <div class="xp-meter">
+        <div class="xp-meter-top">
+          <span>XP Petualangan</span>
+          <span id="hud-xp-text">0 / 500 XP</span>
+        </div>
+        <div class="xp-bar" role="progressbar" aria-valuemin="0" aria-valuemax="500" aria-valuenow="0" id="hud-xp-bar">
+          <div class="xp-fill" id="hud-xp-fill"></div>
+        </div>
+      </div>
+      <div class="star-pill" id="hud-stars" title="Bintang yang diperoleh">⭐ 0/5</div>
+    </div>
+
+    <div class="hud-actions">
+      <button type="button" class="hud-btn hud-btn-label" id="hud-map-btn" title="Kembali ke Peta Dunia">🗺️ Peta</button>
+      <button type="button" class="hud-btn" id="hud-music-btn" title="Nyalakan / Matikan Musik">🔊</button>
+      <button type="button" class="hud-btn" id="hud-guide-btn" title="Petunjuk Permainan">❓</button>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       HALAMAN 1 — OPENING CINEMATIC
+       ========================================================= -->
+  <section id="screen-opening" class="screen active" aria-label="Halaman Pembukaan">
+    <img src="assets/opening_kingdom.jpg" alt="Kerajaan Warna" class="scene-bg scene-bg-kenburns" />
+    <div class="scene-vignette"></div>
+    <div class="mist-layer"></div>
+    <div class="sparkle-dots" id="opening-sparkles"></div>
+
+    <div class="opening-content">
+      <div class="title-crest">
+        <div class="game-eyebrow">✨ Fantasy RPG Edukatif ✨</div>
+        <h1 class="game-title">
+          Petualangan Dunia Seni Rupa
+          <span class="game-title-subline">Misi Menyelamatkan Kerajaan Warna</span>
+        </h1>
+        <p class="game-subtitle">Game Pembelajaran Seni Rupa Dua Dimensi – Kelas II MI / Fase A</p>
+      </div>
+
+      <div class="opening-bottom">
+        <div class="dialog-box">
+          <div class="dialog-avatar" id="opening-king-avatar"></div>
+          <div class="dialog-text-wrap">
+            <span class="dialog-speaker king">Raja Warna</span>
+            <p class="dialog-message">
+              "Selamat datang, Petualang! Kerajaan Warna sedang dalam bahaya. Lima kekuatan seni rupa telah hilang. Hanya kamu yang dapat mengembalikannya!"
+            </p>
+          </div>
+        </div>
+
+        <div class="opening-buttons">
+          <button type="button" id="btn-start-adventure" class="rpg-btn rpg-btn-gold rpg-btn-lg">
+            ⚔️ MULAI PETUALANGAN
+          </button>
+          <button type="button" id="btn-open-guide" class="rpg-btn rpg-btn-teal">
+            📜 PETUNJUK PERMAINAN
+          </button>
+          <button type="button" id="btn-open-profile" class="rpg-btn rpg-btn-sky">
+            🏅 PROFIL PEMAIN
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       HALAMAN 2 — PEMILIHAN KARAKTER
+       ========================================================= -->
+  <section id="screen-character" class="screen" aria-label="Pemilihan Karakter">
+    <img src="assets/opening_kingdom.jpg" alt="Latar Kerajaan Warna" class="scene-bg" style="filter: blur(4px) brightness(0.92);" />
+    <div class="scene-vignette"></div>
+
+    <div class="panel-card">
+      <h2 class="panel-heading">Pilih Karakter Petualangmu!</h2>
+      <p class="panel-subheading">Siapa yang akan membantu Nara menyelamatkan Kerajaan Warna?</p>
+
+      <div class="char-grid">
+        <button type="button" class="char-card selected" data-char="boy" id="select-boy">
+          <div class="char-card-img">
+            <img src="assets/char_boy.jpg" alt="Petualang Laki-laki" />
+          </div>
+          <span class="char-card-name">Petualang Laki-laki</span>
+          <span class="char-card-tag">Berani, ceria &amp; jago menggambar</span>
+        </button>
+
+        <button type="button" class="char-card" data-char="girl" id="select-girl">
+          <div class="char-card-img">
+            <img src="assets/char_girl.jpg" alt="Petualang Perempuan" />
+          </div>
+          <span class="char-card-name">Petualang Perempuan</span>
+          <span class="char-card-tag">Pintar, kreatif &amp; penuh semangat</span>
+        </button>
+      </div>
+
+      <div class="name-input-wrap">
+        <label for="player-name-input">Masukkan Nama Petualangmu:</label>
+        <input
+          type="text"
+          id="player-name-input"
+          class="name-input"
+          maxlength="22"
+          placeholder="Contoh: Aisyah atau Bima"
+          autocomplete="off"
+        />
+        <div id="name-error" class="form-error" role="alert"></div>
+      </div>
+
+      <div class="panel-actions">
+        <button type="button" id="btn-back-opening" class="rpg-btn rpg-btn-coral rpg-btn-sm">⬅️ Kembali</button>
+        <button type="button" id="btn-confirm-character" class="rpg-btn rpg-btn-gold rpg-btn-lg">🌟 MASUK KE DUNIA</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       HALAMAN 2B — KEDATANGAN DI KERAJAAN WARNA
+       ========================================================= -->
+  <section id="screen-arrival" class="screen" aria-label="Selamat Datang di Kerajaan Warna">
+    <img src="assets/opening_kingdom.jpg" alt="Kerajaan Warna" class="scene-bg scene-bg-kenburns" />
+    <div class="scene-vignette"></div>
+
+    <div class="panel-card" style="text-align: center;">
+      <h2 class="panel-heading" id="arrival-title">Selamat Datang, Petualang!</h2>
+      <p class="panel-subheading">Kamu telah tiba di gerbang Kerajaan Warna bersama Peri Nara!</p>
+
+      <div class="arrival-stage">
+        <div class="arrival-portrait hero">
+          <div class="portrait-ring"><img id="arrival-hero-img" src="assets/char_boy.jpg" alt="Karakter Pemain" /></div>
+          <div class="arrival-label" id="arrival-hero-name">Petualang</div>
+        </div>
+        <div style="font-size: 2rem;">✨</div>
+        <div class="arrival-portrait fairy">
+          <div class="portrait-ring"><img src="assets/char_nara.jpg" alt="Peri Nara" /></div>
+          <div class="arrival-label">Nara (Peri Pemandu)</div>
+        </div>
+      </div>
+
+      <div class="dialog-box" style="margin: 0 auto 20px; text-align: left;">
+        <div class="dialog-avatar"><img src="assets/char_nara.jpg" alt="Peri Nara" /></div>
+        <div class="dialog-text-wrap">
+          <span class="dialog-speaker nara">Peri Nara</span>
+          <p class="dialog-message" id="arrival-dialog">
+            "Hai! Aku Nara, peri pemandumu. Ayo kita buka Peta Dunia dan mulai dari Desa Seni untuk mengembalikan lima kekuatan seni rupa!"
+          </p>
+        </div>
+      </div>
+
+      <button type="button" id="btn-go-map" class="rpg-btn rpg-btn-meadow rpg-btn-lg">
+        🗺️ BUKA PETA DUNIA
+      </button>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       HALAMAN 3 — PETA DUNIA RPG
+       ========================================================= -->
+  <section id="screen-map" class="screen map-screen" aria-label="Peta Dunia RPG">
+    <img src="assets/opening_kingdom.jpg" alt="Langit Kerajaan" class="scene-bg" style="filter: blur(8px) brightness(0.78);" />
+    <div class="scene-vignette"></div>
+
+    <div class="map-header-banner">
+      <h2>🗺️ Peta Dunia Kerajaan Warna</h2>
+      <p id="map-subtitle">Pilih lokasi yang terbuka untuk memulai petualanganmu!</p>
+    </div>
+
+    <div class="world-map-frame" id="world-map-frame">
+      <img src="assets/world_map.jpg" alt="Peta Kerajaan Warna" class="world-map-img" />
+      <svg class="map-paths-svg" id="map-paths-svg" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+      <div id="map-nodes-layer"></div>
+    </div>
+
+    <!-- Compact List Fallback on Small Phones -->
+    <div class="map-list-fallback" id="map-list-fallback"></div>
+
+    <div class="map-bottom-bar">
+      <button type="button" id="btn-map-home" class="rpg-btn rpg-btn-sky rpg-btn-sm">🏠 Beranda</button>
+      <button type="button" id="btn-map-victory" class="rpg-btn rpg-btn-gold rpg-btn-sm hidden">🏆 Lihat Penghargaan</button>
+      <button type="button" id="btn-map-reset" class="rpg-btn rpg-btn-coral rpg-btn-sm">🔄 Ulangi Permainan</button>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       HALAMAN 4 — ARENA MISI INTERAKTIF (Misi 1–5)
+       ========================================================= -->
+  <section id="screen-mission" class="screen mission-screen" aria-label="Arena Misi">
+    <img id="mission-page-bg" src="assets/scene_desa_seni.jpg" alt="Latar Misi" class="scene-bg" style="filter: blur(10px) brightness(0.72);" />
+    <div class="scene-vignette"></div>
+
+    <div class="mission-shell">
+      <div class="mission-topbar">
+        <div class="mission-badge">
+          <span class="mission-badge-num" id="mission-num-badge">MISI 1</span>
+          <span class="mission-badge-title" id="mission-title">Desa Seni</span>
+        </div>
+        <span class="mission-phase-pill" id="mission-phase-pill">Bagian A • Tantangan Petualangan</span>
+        <button type="button" id="btn-mission-back-map" class="rpg-btn rpg-btn-sky rpg-btn-sm">⬅️ Kembali ke Peta</button>
+      </div>
+
+      <div class="mission-arena" id="mission-arena">
+        <img id="mission-arena-bg" src="assets/scene_desa_seni.jpg" alt="Suasana Lokasi" class="mission-arena-bg" />
+        <div class="mission-arena-overlay"></div>
+
+        <!-- Nara Dialog Strip -->
+        <div class="dialog-box" style="position: relative; z-index: 4; width: 100%; max-width: none; padding: 12px 16px;">
+          <div class="dialog-avatar" id="mission-speaker-avatar" style="width: 64px; height: 64px;">
+            <img src="assets/char_nara.jpg" alt="Peri Nara" />
+          </div>
+          <div class="dialog-text-wrap">
+            <span class="dialog-speaker nara" id="mission-speaker-name">Peri Nara</span>
+            <p class="dialog-message" id="mission-dialog-text" style="font-size: 0.98rem;">
+              Ayo bantu Nara mengumpulkan benda seni!
+            </p>
+          </div>
+        </div>
+
+        <!-- Dynamic Mission Stage (Part A Challenge or Part B Quiz) -->
+        <div class="mission-interactive-layer" id="mission-interactive-layer"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       HALAMAN 5 — HALAMAN KEMENANGAN
+       ========================================================= -->
+  <section id="screen-victory" class="screen" aria-label="Halaman Kemenangan">
+    <img src="assets/victory_kingdom.jpg" alt="Kerajaan Warna Kembali Bercahaya" class="scene-bg scene-bg-kenburns" />
+    <div class="scene-vignette" style="background: linear-gradient(180deg, rgba(20, 42, 70, 0.14), rgba(20, 24, 52, 0.52));"></div>
+
+    <div class="victory-card">
+      <div class="victory-title-ribbon">👑 GELAR: PAHLAWAN SENI RUPA 👑</div>
+      <h2 class="panel-heading">Kerajaan Warna Telah Selamat!</h2>
+      <p class="panel-subheading" style="margin-bottom: 10px;">
+        Terima kasih, <strong id="victory-name-inline">Petualang</strong>! Semua cahaya dan warna kini kembali bersinar!
+      </p>
+
+      <div class="victory-hero-row">
+        <div class="victory-avatar" id="victory-king-wrap"></div>
+        <div class="victory-avatar celebrate">
+          <img id="victory-hero-img" src="assets/char_boy.jpg" alt="Pahlawan" />
+        </div>
+        <div class="victory-avatar">
+          <img src="assets/char_nara.jpg" alt="Peri Nara" />
+        </div>
+      </div>
+
+      <div class="dialog-box" style="margin: 0 auto 14px; text-align: left;">
+        <div class="dialog-avatar" id="victory-dialog-king"></div>
+        <div class="dialog-text-wrap">
+          <span class="dialog-speaker king">Raja Warna</span>
+          <p class="dialog-message" id="victory-king-message">
+            "Luar biasa! Kamu berhasil menyelesaikan seluruh misi dan mengalahkan Monster Kabut. Kerajaan Warna menganugerahkan gelar PAHLAWAN SENI RUPA kepadamu!"
+          </p>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-value" id="v-player-name" style="font-size: 1.15rem; color: var(--teal-deep);">Petualang</div>
+          <div class="stat-label">Nama Pemain</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" id="v-total-xp">500 XP</div>
+          <div class="stat-label">Total XP</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" id="v-total-stars">⭐ 5/5</div>
+          <div class="stat-label">Jumlah Bintang</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" id="v-correct-count" style="color: var(--meadow-deep);">5/5</div>
+          <div class="stat-label">Jawaban Benar</div>
+        </div>
+      </div>
+
+      <div class="victory-missions-list" id="victory-missions-list"></div>
+
+      <div class="panel-actions">
+        <button type="button" id="btn-victory-map" class="rpg-btn rpg-btn-sky">🗺️ KEMBALI KE PETA</button>
+        <button type="button" id="btn-victory-replay" class="rpg-btn rpg-btn-gold">🔄 ULANGI PERMAINAN</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       MODAL: PETUNJUK PERMAINAN
+       ========================================================= -->
+  <div id="modal-guide" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="guide-title">
+    <div class="modal-card">
+      <h3 id="guide-title">📜 Petunjuk Permainan</h3>
+      <div class="guide-list">
+        <div class="guide-item"><span class="guide-emoji">🧙</span><span>Pilih karakter petualang laki-laki atau perempuan, lalu tulis namamu.</span></div>
+        <div class="guide-item"><span class="guide-emoji">🗺️</span><span>Ikuti perjalanan di <strong>5 lokasi</strong> pada Peta Dunia secara berurutan.</span></div>
+        <div class="guide-item"><span class="guide-emoji">🧩</span><span>Setiap lokasi punya <strong>Tantangan Petualangan</strong> lalu <strong>Soal Pembelajaran</strong> dari Nara.</span></div>
+        <div class="guide-item"><span class="guide-emoji">⭐</span><span>Setiap jawaban benar memberi <strong>+100 XP</strong> dan menyelesaikan misi memberi <strong>1 Bintang</strong>!</span></div>
+        <div class="guide-item"><span class="guide-emoji">💡</span><span>Salah menjawab <strong>tidak mengurangi nyawa</strong>. Nara akan memberi petunjuk agar kamu bisa mencoba lagi!</span></div>
+      </div>
+      <button type="button" class="rpg-btn rpg-btn-gold" id="btn-close-guide">👍 Mengerti!</button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL: PROFIL PEMAIN
+       ========================================================= -->
+  <div id="modal-profile" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="profile-title">
+    <div class="modal-card">
+      <h3 id="profile-title">🏅 Profil Pemain</h3>
+      <div class="profile-avatar-lg">
+        <img id="profile-img" src="assets/char_boy.jpg" alt="Foto Pemain" />
+      </div>
+      <div style="font-family: var(--font-display); font-size: 1.35rem; font-weight: 700;" id="profile-name">Petualang</div>
+      <div style="color: var(--teal-deep); font-weight: 800; margin-top: 2px;" id="profile-level">Level 1: Pemula Seni</div>
+
+      <div class="profile-stats">
+        <div class="stat-box">
+          <div class="stat-value" id="profile-xp" style="font-size: 1.2rem;">0</div>
+          <div class="stat-label">XP</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" id="profile-stars" style="font-size: 1.2rem;">0/5</div>
+          <div class="stat-label">Bintang</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" id="profile-correct" style="font-size: 1.2rem; color: var(--meadow-deep);">0</div>
+          <div class="stat-label">Benar</div>
+        </div>
+      </div>
+
+      <div class="xp-meter" style="margin-bottom: 18px;">
+        <div class="xp-meter-top">
+          <span>Kemajuan Misi</span>
+          <span id="profile-missions-text">0 dari 5 misi selesai</span>
+        </div>
+        <div class="xp-bar"><div class="xp-fill" id="profile-missions-fill"></div></div>
+      </div>
+
+      <div class="panel-actions">
+        <button type="button" class="rpg-btn rpg-btn-coral rpg-btn-sm" id="btn-profile-reset">🔄 Ulangi</button>
+        <button type="button" class="rpg-btn rpg-btn-gold rpg-btn-sm" id="btn-close-profile">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL: PENJELASAN NARA / MISI SELESAI
+       ========================================================= -->
+  <div id="modal-lesson" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="lesson-title">
+    <div class="modal-card">
+      <div class="nara-modal-img"><img src="assets/char_nara.jpg" alt="Peri Nara" /></div>
+      <h3 id="lesson-title">✨ Hebat Sekali!</h3>
+      <div class="lesson-highlight" id="lesson-body"></div>
+      <button type="button" class="rpg-btn rpg-btn-meadow rpg-btn-lg" id="btn-lesson-continue">Lanjut!</button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL: KONFIRMASI ULANGI PERMAINAN
+       ========================================================= -->
+  <div id="modal-confirm-reset" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h3>🔄 Ulangi Permainan?</h3>
+      <p style="font-weight: 700; color: var(--ink-soft); margin: 8px 0 20px;">
+        Semua XP, bintang, dan misi yang sudah selesai akan dimulai ulang dari awal. Kamu yakin?
+      </p>
+      <div class="panel-actions">
+        <button type="button" class="rpg-btn rpg-btn-sky rpg-btn-sm" id="btn-cancel-reset">Batal</button>
+        <button type="button" class="rpg-btn rpg-btn-coral rpg-btn-sm" id="btn-confirm-reset">Ya, Ulangi!</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="audio.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
